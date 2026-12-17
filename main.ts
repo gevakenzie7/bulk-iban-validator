@@ -9,6 +9,7 @@
 // digits each), and 10^6 mod 97 = 27. Once a line is certainly
 // invalid and its CC is known, the rest is skipped with a native
 // newline search. Output is written into a preallocated buffer.
+// The 90071992547409 threshold keeps acc*100+v below 2^53, exact.
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 
 const table = new Int8Array(256).fill(-3);
